@@ -1,6 +1,6 @@
 # Notes for agents working in `.docs`
 
-Read this before writing or implementing a slice.
+Read this before drafting a spec or working on a slice.
 
 ## How the user works
 
@@ -8,6 +8,12 @@ Read this before writing or implementing a slice.
 - Keep specs and slices short. Read the relevant code instead of repeating what it already shows.
 - After the agent implements a slice, the user reviews the code and fixes or rewrites it as needed. Simple, readable code matters more than a complete plan.
 - Keep answers short and plain.
+
+## Review specs and slices before moving on
+
+- Getting the context right is the top priority. Check the draft against the relevant code and flag assumptions or open questions instead of guessing.
+- After drafting or substantially revising a spec or slice, link to it and ask the developer to review it carefully. Ask them to check that the goal, scope, and assumptions match what they want and how the code works today.
+- Wait for the developer to confirm the spec before writing the first slice, and each slice before implementing it, unless they explicitly ask to skip the review.
 
 ## Writing slices
 

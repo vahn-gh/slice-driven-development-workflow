@@ -35,19 +35,19 @@ If you keep `.docs/` local, put the Claude Code imports in `CLAUDE.local.md` and
 ## Set up SDD for a feature
 
 1. Ask the agent to draft the feature's `spec.md` using [`templates/spec.md`](templates/spec.md).
-2. Edit the spec yourself. Fill in every section and list the units of work in order under **Slices**.
-3. Write and link only the first slice using `templates/slice.md`, yourself or with the agent. Keep later slices as plain numbered items in the spec. Review every detail of the first slice before implementation unless you're deliberately vibe coding.
+2. The agent asks you to review the spec before writing the first slice. Getting the context right comes first: check the goal, scope, and assumptions against what you want and how the code works today. Edit the spec, fill in every section, and list the units of work in order under **Slices**.
+3. Write and link only the first slice using `templates/slice.md`, yourself or with the agent. Keep later slices as plain numbered items in the spec.
 4. When you revisit the slice sections, use slice 02 from the previous feature as a reference. Keep only what you and the agent need to understand the code changes. Don't repeat context the code already provides.
 
 ## Implement each slice
 
-1. Answer any open product questions, then have the agent implement the current slice and set `status: in-review`.
+1. Review the current slice before any code changes. If the agent drafted it, it'll ask you to confirm that the scope and assumptions fit the current code, unless you've explicitly asked to skip review. Answer any open questions, then have the agent implement the slice and set `status: in-review`.
 2. Review the code. Fix or rewrite what's wrong, or send fixes back through the same slice. Mark it `implemented` when the review is done.
 3. Use the code from the completed slice to write and link the next slice. Repeat until all slices are implemented and the feature is done.
 
 ## Files
 
-- `AGENTS.md`: shared rules for writing and implementing slices.
+- `AGENTS.md`: shared rules for writing specs, reviewing drafts, and implementing slices.
 - `CLAUDE.md`: loads this repository's rules in Claude Code.
 - `templates/spec.md`: the feature spec template.
 - `templates/slice.md`: the slice template.
