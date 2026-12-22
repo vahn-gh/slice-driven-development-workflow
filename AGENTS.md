@@ -4,27 +4,23 @@ Read this before writing or implementing a slice.
 
 ## How the user works
 
-- The user plans features as a spec plus short slices. A slice says which files change and what changes in each. Nothing more.
-- After a slice is implemented, the user reviews the code and fixes or rewrites what's wrong themselves. Simple, readable code matters more than a complete plan.
-- The user wants short, plain answers.
+- Each feature has a spec and a series of short slices. A slice describes one unit of work.
+- Keep specs and slices short. Read the relevant code instead of repeating what it already shows.
+- After the agent implements a slice, the user reviews the code and fixes or rewrites it as needed. Simple, readable code matters more than a complete plan.
+- Keep answers short and plain.
 
 ## Writing slices
 
-- Use `.docs/templates/slice.md`. Keep the sections it has. Don't add Acceptance, Impact, Estimate or "From the spec" sections.
-- Decide every technical detail yourself from the existing code and its patterns. Record each decision with a one-line reason in the slice's **Decisions** section.
-- Treat the **Decisions** section as settled. Don't re-decide, re-ask or rewrite those choices unless the user asks.
-- The **Questions** section is only for product or business behavior the code can't answer: what the user sees, what the app should do. One sentence each, plain words, no jargon. Never ask what the codebase already answers.
-- Use the terms from `.docs/glossary.md`. A new domain word goes there first.
-- Name things after what they do. A method name is a verb that says what happens, not just a direction or a generic word. Do not use Info, Manager or similar words because they have wide responsibility and don't tell what functionality does.
+- List the units of work in order under **Slices** in `spec.md`. Use `.docs/templates/slice.md` to write and link only the first slice. Leave later slices as plain numbered items.
+- Once a slice is marked `implemented`, read the code it changed before writing and linking the next slice. Repeat until the feature is done.
+- Name things for what they do. Start method names with a verb that tells the reader what happens. Avoid names that only indicate direction or rely on vague words like `Info` and `Manager`.
 
 ## Implementing slices
 
-- Implement only what the slice describes. Then set `status: implemented` in its frontmatter.
-- If the code ends up different from the slice, update the slice's **Changes** and **Decisions** so the doc matches the code.
-- Name code with the terms from `.docs/glossary.md`. If code and glossary disagree, rename the code or update the glossary in the same change.
-- Read the files you touch first and follow their style. Project conventions are listed in each feature's `slices/README.md`.
-- Run the project's lint and test commands before reporting.
+- Implement only what the slice describes. If it has a checklist, check off each item as you finish it. Then set `status: in-review` in the frontmatter.
+- Include only the technical details needed for this slice, not the whole feature. The code is the source of truth and is easier for the user to review than paragraphs of explanation.
+- Run the project's linter before reporting. Run tests at this stage only if the change is critical to verify. Tests usually run when the slice moves from `in-review` to `implemented`.
 
 ## Repository rules
 
-Replace this section with the rules of the project you copy this file into (dependency installation, build commands, temp files, deletion, platform constraints).
+When copying this file into a project, replace this section with its rules for installing dependencies, running builds, handling temporary files, deleting files, and working within platform constraints.

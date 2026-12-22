@@ -11,42 +11,45 @@ AGENTS.md                    # Codex entry point (copy from templates/AGENTS.md)
 CLAUDE.md                    # Claude Code entry point (copy from templates/CLAUDE.md)
 .docs/
   AGENTS.md                  # shared workflow rules (copy this repo's root AGENTS.md)
-  glossary.md                # one word per domain idea (start from templates/glossary.md)
   templates/
+    spec.md                  # feature spec template (copy from this repo)
     slice.md                 # slice template (copy from this repo)
-    glossary.md              # glossary template (copy from this repo)
   features/
     <feature-name>/
       spec.md                # what the feature does and why
       slices/
-        README.md            # slice order and project conventions
-        01-<name>.md
-        02-<name>.md
+        README.md            # project conventions
+        01-<name>.md         # write before starting implementation
+        02-<name>.md         # write after slice 01 is implemented
 ```
 
 ## Agent setup
 
-Copy the entry point for each agent you use. Both entry points use the same workflow rules and glossary under `.docs/`.
+Copy the entry point for each agent you use. Both entry points use the shared rules in `.docs/AGENTS.md`.
 
 - **Codex** loads the root `AGENTS.md` automatically. Copy [`templates/AGENTS.md`](templates/AGENTS.md) to the project root or append its guidance to your existing `AGENTS.md`. It tells Codex to read the shared files before working on specs or slices. [Codex instruction discovery](https://learn.chatgpt.com/docs/agent-configuration/agents-md#how-codex-discovers-guidance)
 - **Claude Code** loads the shared files through `@` imports. Copy [`templates/CLAUDE.md`](templates/CLAUDE.md) to the project root or add its imports to your existing `CLAUDE.md`.
 
 If you keep `.docs/` local, put the Claude Code imports in `CLAUDE.local.md` and add that file to `.gitignore`. You can still commit the Codex entry point, which tells Codex to read the shared files when `.docs/` is present.
 
-## Workflow
+## Set up SDD for a feature
 
-1. Write `spec.md` for the feature: the goal, the behavior, the main design choices. Add any new domain words to `glossary.md` first, so the spec, slices and code all use the same ones.
-2. Split it into slices with `templates/slice.md`. A slice lists the files that change and what changes in each.
-3. The agent records its own implementation choices in the slice's **Decisions** section and asks only product questions in **Questions**.
-4. Answer the questions and set `status: ready`.
-5. The agent implements the slice and sets `status: implemented`.
-6. Review the code. Fix or rewrite what's wrong, or send fixes back through the same slice.
+1. Ask the agent to draft the feature's `spec.md` using [`templates/spec.md`](templates/spec.md).
+2. Edit the spec yourself. Fill in every section and list the units of work in order under **Slices**.
+3. Write and link only the first slice using `templates/slice.md`, yourself or with the agent. Keep later slices as plain numbered items in the spec. Review every detail of the first slice before implementation unless you're deliberately vibe coding.
+4. When you revisit the slice sections, use slice 02 from the previous feature as a reference. Keep only what you and the agent need to understand the code changes. Don't repeat context the code already provides.
+
+## Implement each slice
+
+1. Answer any open product questions, then have the agent implement the current slice and set `status: in-review`.
+2. Review the code. Fix or rewrite what's wrong, or send fixes back through the same slice. Mark it `implemented` when the review is done.
+3. Use the code from the completed slice to write and link the next slice. Repeat until all slices are implemented and the feature is done.
 
 ## Files
 
 - `AGENTS.md`: shared rules for writing and implementing slices.
 - `CLAUDE.md`: loads this repository's rules in Claude Code.
+- `templates/spec.md`: the feature spec template.
 - `templates/slice.md`: the slice template.
-- `templates/AGENTS.md`: points Codex to the shared rules and glossary in projects that adopt the workflow.
-- `templates/CLAUDE.md`: imports the agent rules and glossary into every Claude Code session.
-- `templates/glossary.md`: the glossary template. Each term has a meaning, its names in code and the synonyms to avoid.
+- `templates/AGENTS.md`: points Codex to the shared rules in projects that adopt the workflow.
+- `templates/CLAUDE.md`: imports the shared rules into Claude Code.
