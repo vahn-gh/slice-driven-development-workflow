@@ -1,4 +1,4 @@
-# Notes for agents working in `.docs`
+# Notes for agents working in `docs`
 
 Read this before drafting a spec or working on a slice.
 
@@ -9,6 +9,12 @@ Read this before drafting a spec or working on a slice.
 - After the agent implements a slice, the user reviews the code and fixes or rewrites it as needed. Simple, readable code matters more than a complete plan.
 - Keep answers short and plain.
 
+## Start a feature
+
+- Use the named feature or infer it from the supplied spec. If neither identifies the feature, ask before creating anything.
+- Create `docs/features/<feature-name>/` as needed. Draft `spec.md` there using `docs/templates/spec.md`, or move the supplied spec there as `spec.md`. Save pasted text directly. Preserve the contents and fix relative links affected by a move. Ask before replacing an existing spec.
+- Request review even for a supplied spec. Create `slices/` only after spec approval.
+
 ## Review specs and slices before moving on
 
 - Getting the context right is the top priority. Check the draft against the relevant code and flag assumptions or open questions instead of guessing.
@@ -17,7 +23,7 @@ Read this before drafting a spec or working on a slice.
 
 ## Writing slices
 
-- List the units of work in order under **Slices** in `spec.md`. Use `.docs/templates/slice.md` to write and link only the first slice. Leave later slices as plain numbered items.
+- List the units of work in order under **Slices** in `spec.md`. Use `docs/templates/slice.md` to write and link only the first slice. Leave later slices as plain numbered items.
 - Once a slice is marked `implemented`, read the code it changed before writing and linking the next slice. Repeat until the feature is done.
 - Name things for what they do. Start method names with a verb that tells the reader what happens. Avoid names that only indicate direction or rely on vague words like `Info` and `Manager`.
 
